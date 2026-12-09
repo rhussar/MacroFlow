@@ -2,7 +2,7 @@
 
 Describe a spreadsheet task in plain English. MacroFlow turns it into an Excel macro you can review, run, and reuse.
 
-![MacroFlow’s Create a Macro panel beside a workbook in Excel.](docs/media/macroflow-excel.webp)
+https://github.com/user-attachments/assets/bdd0bf86-2891-4888-b138-cc9bad93df85
 
 ## Get started
 
@@ -11,10 +11,6 @@ Describe a spreadsheet task in plain English. MacroFlow turns it into an Excel m
 Windows 10 or 11 with desktop Excel (Microsoft 365 or Excel 2019+).
 
 Run the installer and open or restart Excel. On the **Home** tab, choose **MacroFlow**. Try a request on a copy of a workbook and review the generated VBA before running it. See [Excel settings](#excel-settings) for VBA project access.
-
-## See it in action
-
-https://github.com/user-attachments/assets/bdd0bf86-2891-4888-b138-cc9bad93df85
 
 ## Excel settings
 
@@ -121,7 +117,7 @@ Both routes need the same environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRE
 <!-- Choose deliberately. With no license, people can view the code but not reuse it. -->
 Copyright © 2026 Ronan. All rights reserved.
 
-## Copy a prompt for your coding agent
+## Agent setup
 
 ```text
 Help me try MacroFlow from https://github.com/rhussar/MacroFlow.

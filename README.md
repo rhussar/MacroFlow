@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/bdd0bf86-2891-4888-b138-cc9bad93df85
  
 <p align="center"><em>One-minute demo: MacroFlow automating a real income statement in Excel.</em></p>
 <p align="center">
-  <a href="https://pub-a7aa338dce944ce383fc182f58a87366.r2.dev/installer/MacroFlow-Setup.exe"><strong>⬇️ Download MacroFlow for Windows</strong></a>
+  <a href="https://www.macroflow.ai/download"><strong>⬇️ Download MacroFlow for Windows</strong></a>
   &nbsp;·&nbsp;
   <a href="https://macroflow.ai">macroflow.ai</a>
 </p>
@@ -26,19 +26,41 @@ I spent an internship writing VBA to automate hours of repetitive spreadsheet wo
 - **Shortcuts:** save the automations you use most and rerun them with one click. <!-- confirm -->
 - **Files:** keep your macros and workbooks organized in one place. <!-- confirm -->
 - **No account needed:** download it, install it, and start using it.
-## Install (about 2 minutes)
- 
-**You'll need:** Windows 10 or 11, and desktop Microsoft Excel (Microsoft 365 or 2019+). Excel for Mac and Excel on the web aren't supported.
- 
-1. **Download and run** [`MacroFlow-Setup.exe`](https://pub-a7aa338dce944ce383fc182f58a87366.r2.dev/installer/MacroFlow-Setup.exe).
-   If Windows shows *"Windows protected your PC,"* click **More info → Run anyway**. <!-- delete this line once installers are code-signed -->
-2. **Let MacroFlow write macros in Excel.** Excel blocks this by default, so this step is required:
-   **File → Options → Trust Center → Trust Center Settings → Macro Settings →** check **Trust access to the VBA project object model**.
-3. **Open Excel** (or restart it) and click **Home → MacroFlow**.
-Keep Excel open while you use MacroFlow, since that's how it connects to your workbooks.
- 
-> 💡 **Save your files as `.xlsm`** (Excel Macro-Enabled Workbook). If you save as `.xlsx`, Excel deletes your macros when the file closes.
- 
+## Get started
+
+### Try it
+
+You’ll need **Windows 10 or 11** and **desktop Microsoft Excel** (Microsoft 365 or Excel 2019+).
+
+1. Get the Windows installer from the [official MacroFlow download page](https://www.macroflow.ai/download). Run it, then open or restart Excel.
+2. On the **Home** tab, open **MacroFlow**. Start with a copy of a workbook, enter a simple request, and review the generated VBA before running it.
+3. To have MacroFlow write VBA into Excel, the application needs VBA project access. In Excel, the setting is **File → Options → Trust Center → Trust Center Settings → Macro Settings → Trust access to the VBA project object model**. Check with your organization if it manages those settings.
+
+Save the workbook as **Excel Macro-Enabled Workbook (.xlsm)** to keep macros. You can watch the demo above on any device.
+
+### Run locally
+
+Use **Windows**, **desktop Excel**, and **Node.js 20 with npm**. If npm builds the native Excel module from source, it also needs Python 3 and Visual Studio 2022 Build Tools with **Desktop development with C++**.
+
+```powershell
+git clone https://github.com/rhussar/MacroFlow.git
+cd MacroFlow/App
+npm ci
+npm run dev
+```
+
+The command starts Vite and opens the Electron app. See the developer notes below for packaging and AI service configuration.
+
+### Use a coding agent
+
+```text
+Help me try MacroFlow from https://github.com/rhussar/MacroFlow.
+Check whether I have Windows and desktop Excel.
+Point me to the official installer or, if I want to work on the source, run the README's development setup.
+Use a disposable copy of a workbook to help me preview a simple generated macro.
+Let me approve any Excel setting changes and run the macro myself.
+```
+
 ## Good to know
  
 - **Your data:** when you use Create, your request <!-- and what workbook context? be exact --> is sent to Anthropic's Claude to generate the macro. Avoid using MacroFlow on confidential work files unless your company allows it.
@@ -52,7 +74,7 @@ Keep Excel open while you use MacroFlow, since that's how it connects to your wo
 | Problem | Fix |
 |---|---|
 | MacroFlow isn't on the Home tab | Close every Excel window (check Task Manager for hidden ones) and reopen Excel. |
-| "Programmatic access not trusted" | Turn on the VBA trust setting from install step 2, then restart Excel. |
+| "Programmatic access not trusted" | Turn on the VBA trust setting under **Try it**, then restart Excel. |
 | My macros disappeared | Save the file as `.xlsm`, not `.xlsx`. |
 | Something else | [Open an issue](../../issues) with your Windows and Excel versions, or reach out below. |
  
@@ -80,16 +102,6 @@ flowchart LR
 ```
  
 The desktop app never contains an Anthropic key. Requests go through a Cloudflare Worker that holds it. The installer copies `MacroFlow.xlam` into Excel's XLSTART folder and tries to load it into any running Excel instance.
- 
-### Development mode
- 
-```bash
-cd App
-npm install
-npm run dev
-```
- 
-This starts Vite on `http://localhost:5173` and launches the Electron app.
  
 ### Deploy the AI Worker
  
@@ -119,7 +131,7 @@ npm run upload:update
 ```
  
 `App/scripts/publish-update.js` uploads two things:
-- `installer/MacroFlow-Setup.exe`, the stable public download URL
+- `installer/MacroFlow-Setup.exe`, the installer object in R2
 - `updates/RELEASES` plus the `.nupkg`, which form the Squirrel auto-update feed
 Both routes need the same environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `S3_ENDPOINT`, `S3_BUCKET`.
  

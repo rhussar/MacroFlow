@@ -6,7 +6,9 @@ Describe a spreadsheet task in plain English. MacroFlow turns it into an Excel m
 
 ## Get started
 
-**[Download MacroFlow for Windows](https://www.macroflow.ai/download)** · Windows 10 or 11 with desktop Excel (Microsoft 365 or Excel 2019+).
+[![Download for Windows](docs/media/get-started.svg)](https://www.macroflow.ai/download)
+
+Windows 10 or 11 with desktop Excel (Microsoft 365 or Excel 2019+).
 
 Run the installer and open or restart Excel. On the **Home** tab, choose **MacroFlow**. Try a request on a copy of a workbook and review the generated VBA before running it. See [Excel settings](#excel-settings) for VBA project access.
 
@@ -134,6 +136,9 @@ The command starts Vite and opens the Electron app. The developer notes above co
 
 ## Use a coding agent
 
+<details>
+<summary><strong>Show the setup prompt</strong></summary>
+
 ```text
 Help me try MacroFlow from https://github.com/rhussar/MacroFlow.
 Check whether I have Windows and desktop Excel.
@@ -141,3 +146,5 @@ Point me to the official installer or, if I want to work on the source, run the 
 Use a disposable copy of a workbook to help me preview a simple generated macro.
 Let me approve any Excel setting changes and run the macro myself.
 ```
+
+</details>

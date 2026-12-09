@@ -121,6 +121,17 @@ Both routes need the same environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRE
 <!-- Choose deliberately. With no license, people can view the code but not reuse it. -->
 Copyright © 2026 Ronan. All rights reserved.
 
+## Copy a prompt for your coding agent
+
+```text
+Help me try MacroFlow from https://github.com/rhussar/MacroFlow.
+Check whether I have Windows and desktop Excel. Point me to the
+official installer or, if I want to work on the source, run the
+README's development setup. Use a disposable copy of a workbook
+to help me preview a simple generated macro. Let me approve any
+Excel setting changes and run the macro myself.
+```
+
 ## Run locally
 
 Use **Windows**, **desktop Excel**, and **Node.js 20 with npm**. If npm builds the native Excel module from source, it also needs Python 3 and Visual Studio 2022 Build Tools with **Desktop development with C++**.
@@ -133,18 +144,3 @@ npm run dev
 ```
 
 The command starts Vite and opens the Electron app. The developer notes above cover packaging and AI service configuration.
-
-## Use a coding agent
-
-<details>
-<summary><strong>Show the setup prompt</strong></summary>
-
-```text
-Help me try MacroFlow from https://github.com/rhussar/MacroFlow.
-Check whether I have Windows and desktop Excel.
-Point me to the official installer or, if I want to work on the source, run the README's development setup.
-Use a disposable copy of a workbook to help me preview a simple generated macro.
-Let me approve any Excel setting changes and run the macro myself.
-```
-
-</details>
